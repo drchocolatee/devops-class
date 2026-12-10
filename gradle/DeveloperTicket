@@ -1,0 +1,95 @@
+INC0001003 — Application Dependency Download Failure
+
+Field
+
+Details
+
+Incident Number
+
+INC0001003
+
+Requested By
+
+David Thompson
+
+Department
+
+Application Development
+
+Assigned To
+
+DevSecOps Engineering
+
+Category
+
+Dependency and Repository Management
+
+Priority
+
+P2 — High
+
+Status
+
+Open
+
+Git Branch
+
+incident/dependency-resolution
+
+Short Description:
+
+Gradle unable to retrieve required application dependencies.
+
+Description:
+
+The development team is experiencing build failures when attempting to compile and test the DevOps Academy application.
+
+The build appears to encounter issues while retrieving external software libraries. Developers suspect that a recent firewall, DNS, proxy or repository configuration change may be preventing the build server from communicating with the dependency repository.
+
+The application was previously able to retrieve its dependencies successfully.
+
+Please investigate and determine whether the failure is related to the network, server configuration, dependency repository or application configuration.
+
+Steps to Reproduce:
+
+Check out the affected Git branch.
+
+Execute a clean application build with dependency refresh enabled.
+
+Review the build output.
+
+Actual Result:
+
+Required software dependencies cannot be retrieved, preventing successful completion of the build.
+
+Expected Result:
+
+Gradle should retrieve all required dependencies from the approved repository and successfully complete the application build.
+
+Business Impact:
+
+Development and testing activities are blocked. New application artifacts cannot be validated for release.
+
+Security Requirements:
+
+Do not disable TLS certificate verification.
+
+Do not disable SELinux or the server firewall.
+
+Do not bypass approved dependency repositories.
+
+Do not expose repository credentials in troubleshooting logs.
+
+Acceptance Criteria:
+
+Identify the failing dependency or repository.
+
+Validate relevant network and repository connectivity.
+
+Determine the root cause of the failure.
+
+Restore dependency retrieval.
+
+Successfully complete the full application build.
+
+Document and commit any required configuration changes.
