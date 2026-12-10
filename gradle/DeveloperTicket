@@ -1,0 +1,85 @@
+INC0001002 — Java Environment Compatibility Issue
+
+Field
+
+Details
+
+Incident Number
+
+INC0001002
+
+Requested By
+
+Sarah Williams
+
+Department
+
+Software Engineering
+
+Assigned To
+
+DevOps Engineering
+
+Category
+
+Build Environment
+
+Priority
+
+P2 — High
+
+Status
+
+Open
+
+Git Branch
+
+incident/java-version
+
+Short Description:
+
+Application fails to build following recent project configuration changes.
+
+Description:
+
+The development team recently updated the application configuration. Since these changes were introduced, the application has been unable to build successfully on the shared RHEL development server.
+
+Developers have reported that the application builds successfully in their local environments, but the shared build environment continues to fail.
+
+Please investigate the differences between the application requirements and the current server configuration.
+
+The approved Java version for the existing application release is Java 17. No Java upgrade has been formally approved.
+
+Steps to Reproduce:
+
+Check out the affected Git branch.
+
+Execute the standard Gradle build.
+
+Review the resulting build output.
+
+Actual Result:
+
+Gradle fails to prepare the application for compilation.
+
+Expected Result:
+
+The application should build successfully using the approved development environment.
+
+Business Impact:
+
+The development team cannot validate application changes on the shared build server, delaying the upcoming release.
+
+Acceptance Criteria:
+
+Investigate the current build environment.
+
+Identify any discrepancies between application requirements and server configuration.
+
+Determine whether the issue originated from infrastructure or application configuration.
+
+Restore compatibility with the approved environment.
+
+Successfully generate the application artifact.
+
+Document and commit the resolution.
