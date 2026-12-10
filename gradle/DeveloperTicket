@@ -1,0 +1,81 @@
+INC0001001 — Application Build Fails on Linux Server
+
+Field
+
+Details
+
+Incident Number
+
+INC0001001
+
+Requested By
+
+Michael Johnson
+
+Department
+
+Application Development
+
+Assigned To
+
+DevOps Engineering
+
+Category
+
+Build and Release Management
+
+Priority
+
+P3 — Medium
+
+Status
+
+Open
+
+Git Branch
+
+incident/gradle-permission
+
+Short Description:
+
+Unable to execute application build on the RHEL development server.
+
+Description:
+
+The development team recently pushed changes to the DevOps Academy repository. Following the update, we attempted to build the application on the Linux development server, but the build command failed immediately.
+
+The application was building successfully before the recent repository changes. No known infrastructure changes have been communicated to the development team.
+
+We need DevOps Engineering to investigate and restore the application's build functionality.
+
+Steps to Reproduce:
+
+Check out the affected Git branch.
+
+Navigate to the application directory.
+
+Execute the standard Gradle build command.
+
+Actual Result:
+
+The build command fails before application compilation begins.
+
+Expected Result:
+
+The Gradle build should execute successfully and generate the application artifact.
+
+Business Impact:
+
+Developers cannot generate new application builds for the upcoming release.
+
+Acceptance Criteria:
+
+Identify and document the root cause.
+
+Restore build functionality.
+
+Successfully complete the full Gradle build.
+
+Commit the resolution to a separate troubleshooting branch.
+
+Provide evidence of successful validation.
