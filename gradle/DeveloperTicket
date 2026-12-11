@@ -34,8 +34,7 @@ Open
 
 Git Branch
 
-incident/java-version
-
+gradle-error-2
 Short Description:
 
 Application fails to build following recent project configuration changes.
