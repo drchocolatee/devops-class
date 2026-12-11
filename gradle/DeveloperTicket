@@ -34,8 +34,7 @@ Open
 
 Git Branch
 
-incident/dependency-resolution
-
+gradle-error-3
 Short Description:
 
 Gradle unable to retrieve required application dependencies.
