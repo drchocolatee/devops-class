@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.academy.AppTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-10T01:33:23.797Z" hostname="b52977cfe91c.mylabserver.com" time="0.041">
+  <properties/>
+  <testcase name="testApplicationVersion()" classname="com.academy.AppTest" time="0.036"/>
+  <testcase name="testVersionIsNotNull()" classname="com.academy.AppTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
