@@ -28,6 +28,15 @@ application {
 
 test {
     useJUnitPlatform()
+
+    reports {
+        junitXml.required = true
+        html.required = true
+    }
+
+    testLogging {
+        events 'passed', 'skipped', 'failed'
+    }
 }
 
 jar {
