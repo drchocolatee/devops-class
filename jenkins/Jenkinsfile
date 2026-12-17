@@ -68,7 +68,7 @@ pipeline {
 
             post {
                 always {
-                    junit 'build/test-results/test/*.xml'
+                    junit 'jenkins/build/test-results/test/*.xml'
                 }
             }
         }
@@ -77,14 +77,14 @@ pipeline {
             steps {
                 sh './gradlew --no-daemon jar -p jenkins'
 
-                sh 'ls -lh build/libs/'
+                sh 'ls -lh jenkins/build/libs/'
             }
         }
 
         stage('Archive Artifact') {
             steps {
                 archiveArtifacts(
-                    artifacts: 'build/libs/*.jar',
+                    artifacts: 'jenkins/build/libs/*.jar',
                     fingerprint: true
                 )
             }
