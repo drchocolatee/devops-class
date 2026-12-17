@@ -27,66 +27,80 @@ pipeline {
             steps {
                 checkout scm
 
-                sh '''
-                    echo "Current Git commit:"
-                    git log -1 --oneline
+                dir('jenkins') {
+                    sh '''
+                        echo "Current Git commit:"
+                        git log -1 --oneline
 
-                    echo "Workspace contents:"
-                    ls -lah
-                '''
+                        echo "Workspace contents:"
+                        ls -lah
+                    '''
+                }
             }
         }
 
         stage('Validate Environment') {
             steps {
-                sh '''
-                    echo "Running as:"
-                    whoami
+                dir('jenkins') {
+                    sh '''
+                        echo "Running as:"
+                        whoami
 
-                    echo "Java version:"
-                    java -version
+                        echo "Java version:"
+                        java -version
 
-                    echo "Git version:"
-                    git --version
+                        echo "Git version:"
+                        git --version
 
-                    echo "Gradle version:"
-                    ./gradlew --version -p jenkins
-                '''
+                        echo "Gradle version:"
+                        ./gradlew --version
+                    '''
+                }
             }
         }
 
         stage('Compile Application') {
             steps {
-                sh './gradlew --no-daemon clean classes -p jenkins'
+                dir('jenkins') {
+                    sh './gradlew --no-daemon clean classes'
+                }
             }
         }
 
         stage('Run Unit Tests') {
             steps {
-                sh './gradlew --no-daemon test -p jenkins'
+                dir('jenkins') {
+                    sh './gradlew --no-daemon test'
+                }
             }
 
             post {
                 always {
-                    junit 'jenkins/build/test-results/test/*.xml'
+                    dir('jenkins') {
+                        junit 'build/test-results/test/*.xml'
+                    }
                 }
             }
         }
 
         stage('Package Application') {
             steps {
-                sh './gradlew --no-daemon jar -p jenkins'
+                dir('jenkins') {
+                    sh './gradlew --no-daemon jar'
 
-                sh 'ls -lh jenkins/build/libs/'
+                    sh 'ls -lh build/libs/'
+                }
             }
         }
 
         stage('Archive Artifact') {
             steps {
-                archiveArtifacts(
-                    artifacts: 'jenkins/build/libs/*.jar',
-                    fingerprint: true
-                )
+                dir('jenkins') {
+                    archiveArtifacts(
+                        artifacts: 'build/libs/*.jar',
+                        fingerprint: true
+                    )
+                }
             }
         }
     }
