@@ -50,41 +50,41 @@ pipeline {
                     git --version
 
                     echo "Gradle version:"
-                    ./gradlew --version
+                    ./jenkins/gradlew --version
                 '''
             }
         }
 
         stage('Compile Application') {
             steps {
-                sh './gradlew --no-daemon clean classes'
+                sh './jenkins/gradlew --no-daemon clean classes'
             }
         }
 
         stage('Run Unit Tests') {
             steps {
-                sh './gradlew --no-daemon test'
+                sh './jenkins/gradlew --no-daemon test'
             }
 
             post {
                 always {
-                    junit 'build/test-results/test/*.xml'
+                    junit 'jenkins/build/test-results/test/*.xml'
                 }
             }
         }
 
         stage('Package Application') {
             steps {
-                sh './gradlew --no-daemon jar'
+                sh './jenkins/gradlew --no-daemon jar'
 
-                sh 'ls -lh build/libs/'
+                sh 'ls -lh jenkins/build/libs/'
             }
         }
 
         stage('Archive Artifact') {
             steps {
                 archiveArtifacts(
-                    artifacts: 'build/libs/*.jar',
+                    artifacts: 'jenkins/build/libs/*.jar',
                     fingerprint: true
                 )
             }
