@@ -18,11 +18,11 @@ public class App {
     public static void main(String[] args) throws IOException {
 
         int port = Integer.parseInt(
-            System.getenv().getOrDefault("PORT", "8080")
+            System.getenv().getOrDefault("PORT", "80")
         );
 
         HttpServer server = HttpServer.create(
-            new InetSocketAddress(port), 0
+            new InetSocketAddress("0.0.0.0", port), 0
         );
 
         server.createContext("/", exchange -> {

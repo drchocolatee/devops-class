@@ -9,6 +9,6 @@ COPY --chown=10001:10001 cicd-artifacts/devops-academy-1.0.0.jar devops-academy-
 
 USER 10001:10001
 
-EXPOSE 8085
+EXPOSE 80
 
 ENTRYPOINT ["java", "-jar", "/app/devops-academy-1.0.0.jar"]
