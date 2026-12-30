@@ -11,3 +11,7 @@ out/
 bin/
 .lock
 .bin
+
+/docker-artifacts/
+
+/cicd-artifacts/
