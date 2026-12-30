@@ -6,3 +6,8 @@ out/
 .env
 .idea/
 .vscode/
+*.lock
+*.bin
+bin/
+.lock
+.bin
