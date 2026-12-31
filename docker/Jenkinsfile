@@ -17,6 +17,8 @@ pipeline {
         HOST_PORT = '8085'
         CONTAINER_PORT = '80'
         DEPLOY_BRANCH = 'docker-integration'
+        JAVA_HOME = '/usr/lib/jvm/java-17-openjdk'
+        PATH = "${JAVA_HOME}/bin:${env.PATH}"
     }
 
     stages {
