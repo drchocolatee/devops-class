@@ -106,13 +106,13 @@ pipeline {
 
         stage('Deploy Application') {
 
-            when {
-                expression {
-                    def branch = env.BRANCH_NAME ?: env.GIT_BRANCH ?: ''
-                    return branch == env.DEPLOY_BRANCH ||
-                           branch == "origin/${env.DEPLOY_BRANCH}"
-                }
-            }
+##### note: just erroneous bullshit tbh ###            when {
+#                expression {
+#                    def branch = env.BRANCH_NAME ?: env.GIT_BRANCH ?: ''
+#                    return branch == env.DEPLOY_BRANCH ||
+#                           branch == "origin/${env.DEPLOY_BRANCH}"
+#                }
+#            }
 
             steps {
                 sh '''
@@ -138,13 +138,13 @@ pipeline {
 
         stage('Smoke Test') {
 
-            when {
-                expression {
-                    def branch = env.BRANCH_NAME ?: env.GIT_BRANCH ?: ''
-                    return branch == env.DEPLOY_BRANCH ||
-                           branch == "origin/${env.DEPLOY_BRANCH}"
-                }
-            }
+### note look at da step b4 for why ###            when {
+#                expression {
+#                    def branch = env.BRANCH_NAME ?: env.GIT_BRANCH ?: ''
+#                    return branch == env.DEPLOY_BRANCH ||
+#                           branch == "origin/${env.DEPLOY_BRANCH}"
+#                }
+#            }
 
             steps {
                 sh '''
